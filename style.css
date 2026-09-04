@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
    AMP Creative Studios
-   Theme tokens: light is the default, dark applies via the OS setting
-   or an explicit [data-theme] override set by the toggle.
+   Theme tokens: light is the default; dark follows the reader's
+   browser or OS setting via prefers-color-scheme.
    ------------------------------------------------------------------ */
 
 :root {
@@ -22,7 +22,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     --bg:        #0d0d0f;
     --bg-alt:    #151518;
     --fg:        #f2f2f4;
@@ -34,19 +34,6 @@
     --logo-flip: 1;
     --shadow:    0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .35);
   }
-}
-
-:root[data-theme="dark"] {
-  --bg:        #0d0d0f;
-  --bg-alt:    #151518;
-  --fg:        #f2f2f4;
-  --muted:     #9a9aa4;
-  --line:      #26262c;
-  --card:      #141418;
-  --ink:       #f2f2f4;
-  --btn-fg:    #0d0d0f;
-  --logo-flip: 1;
-  --shadow:    0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .35);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -128,49 +115,6 @@ img { max-width: 100%; display: block; }
 
 .site-nav a { color: var(--muted); transition: color .2s; }
 .site-nav a:hover { color: var(--fg); }
-
-.theme-toggle {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-  color: var(--fg);
-  flex: none;
-  transition: border-color .2s, transform .2s;
-}
-.theme-toggle:hover { border-color: var(--fg); transform: rotate(-15deg); }
-
-/* Sun in light mode; the inset shadow carves it into a moon in dark mode. */
-.theme-toggle-icon {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--fg);
-  box-shadow: inset 0 0 0 0 var(--bg);
-  transition: box-shadow .3s ease, transform .3s ease;
-}
-:root[data-theme="dark"] .theme-toggle-icon,
-:root:not([data-theme="light"]) .theme-toggle-icon {
-  box-shadow: inset 0 0 0 0 var(--bg);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle-icon {
-    box-shadow: inset -5px -3px 0 0 var(--bg);
-    transform: rotate(-25deg);
-  }
-}
-:root[data-theme="dark"] .theme-toggle-icon {
-  box-shadow: inset -5px -3px 0 0 var(--bg);
-  transform: rotate(-25deg);
-}
-:root[data-theme="light"] .theme-toggle-icon {
-  box-shadow: inset 0 0 0 0 var(--bg);
-  transform: none;
-}
 
 /* ---------------- Hero ---------------- */
 
@@ -300,6 +244,51 @@ h3 { font-size: 1.05rem; font-weight: 620; margin-bottom: .9rem; }
   width: 5px;
   height: 1px;
   background: var(--muted);
+}
+
+/* ---------------- Credits list ---------------- */
+
+.subhead {
+  font-family: var(--mono);
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin: 2.75rem 0 1rem;
+}
+
+.credits { list-style: none; border-top: 1px solid var(--line); }
+
+.credits li { border-bottom: 1px solid var(--line); }
+
+.credits a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.05rem .25rem;
+  transition: padding-left .2s ease, color .2s ease;
+}
+.credits a:hover { padding-left: .8rem; }
+
+.credit-name { font-weight: 600; font-size: 1.02rem; }
+
+.credit-role { color: var(--muted); font-size: .9rem; }
+
+.credit-go {
+  color: var(--muted);
+  font-size: .9rem;
+  transition: transform .2s ease, color .2s ease;
+}
+.credits a:hover .credit-go { color: var(--fg); transform: translate(2px, -2px); }
+
+@media (max-width: 640px) {
+  .credits a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: .15rem;
+  }
+  .credit-role { grid-column: 1 / -1; }
 }
 
 /* ---------------- Tag row ---------------- */
@@ -434,7 +423,6 @@ h3 { font-size: 1.05rem; font-weight: 620; margin-bottom: .9rem; }
 @media (max-width: 700px) {
   .site-header { flex-wrap: wrap; gap: .6rem .9rem; }
   .site-nav { order: 3; width: 100%; margin-left: 0; justify-content: space-between; gap: .5rem; }
-  .theme-toggle { margin-left: auto; }
   .hero { padding: 3.5rem 0 3.25rem; }
   .section { padding: 3.75rem 0; }
 }

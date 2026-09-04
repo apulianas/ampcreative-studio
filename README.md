@@ -10,7 +10,7 @@ photography, and videography. Hosted on GitHub Pages at
 | --- | --- |
 | `index.html` | All page content |
 | `style.css` | Styles and light/dark theme tokens |
-| `main.js` | Theme toggle + footer year |
+| `main.js` | Footer year |
 | `CNAME` | Custom domain for GitHub Pages |
 | `assets/logo-black.png` | Logo, black ink on transparency (used site-wide) |
 | `assets/logo-white.png` | White variant, for dark backgrounds elsewhere |
@@ -19,10 +19,10 @@ photography, and videography. Hosted on GitHub Pages at
 
 ## Theming
 
-Light is the default. Dark applies automatically from the OS setting, and the
-header toggle sets an explicit `data-theme` override that persists in
-`localStorage`. The logo is a transparent black PNG flipped to white in dark
-mode via `filter: invert(var(--logo-flip))`, so only one image is needed.
+Light is the default. Dark applies automatically from the reader's browser or OS
+setting via `prefers-color-scheme` — there is no manual toggle. The logo is a
+transparent black PNG flipped to white in dark mode via
+`filter: invert(var(--logo-flip))`, so only one image is needed.
 
 ## Adding photos
 
