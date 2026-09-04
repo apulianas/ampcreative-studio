@@ -1,6 +1,6 @@
 # ampcreative.studio
 
-Single-page static site for **AMP Creative Studios** — podcast editing,
+Single-page static site for **AMP Creative Studios**: podcast editing,
 photography, and videography. Hosted on GitHub Pages at
 [ampcreative.studio](https://ampcreative.studio).
 
@@ -20,7 +20,7 @@ photography, and videography. Hosted on GitHub Pages at
 ## Theming
 
 Light is the default. Dark applies automatically from the reader's browser or OS
-setting via `prefers-color-scheme` — there is no manual toggle. The logo is a
+setting via `prefers-color-scheme`. There is no manual toggle. The logo is a
 transparent black PNG flipped to white in dark mode via
 `filter: invert(var(--logo-flip))`, so only one image is needed.
 
