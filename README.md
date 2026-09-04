@@ -27,34 +27,41 @@ transparent black PNG flipped to white in dark mode via
 ## Adding photos
 
 Web copies live in `assets/photos/`, resized to 1800px on the long edge and
-saved at quality 80 with all EXIF (including GPS) stripped. Add a tile to the
-`#gallery` block in `index.html`:
+saved at quality 80 with all EXIF (including GPS) stripped. The gallery is grouped into `.shot-row` blocks. Images inside a row always stay
+together at every screen size, and each row's widths grow in proportion to
+`--ar` (the image's aspect ratio), so heights match across the row without any
+cropping. Below 620px a row stacks vertically, keeping its images adjacent.
 
 ```html
-<figure class="shot">
-  <img src="assets/photos/my-photo.jpg" alt="Short description" loading="lazy"
-       width="1800" height="1200">
-</figure>
-```
-
-The gallery is a CSS-column masonry layout, so images are never cropped. Set
-`width` and `height` to the file's real pixel dimensions to prevent layout
-shift while it loads.
-
-## Adding video
-
-Replace a placeholder tile in the `#reel` block with an embed:
-
-```html
-<div class="video-tile">
-  <iframe src="https://player.vimeo.com/video/VIDEO_ID"
-          title="Project name" loading="lazy"
-          allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+<div class="shot-row">
+  <figure class="shot" style="--ar: 1.5">
+    <img src="assets/photos/my-photo.jpg" alt="Short description" loading="lazy"
+         width="1800" height="1200">
+  </figure>
 </div>
 ```
 
-YouTube works the same way with `https://www.youtube.com/embed/VIDEO_ID`.
-Tiles are `16 / 9`.
+Set `--ar` to width divided by height (1.5 for 3:2 landscape, .667 for 3:2
+portrait). Set `width` and `height` to the file's real pixel dimensions to
+prevent layout shift while it loads.
+
+## Adding video
+
+Replace or add a tile in the `#reel` block:
+
+```html
+<figure class="video-item">
+  <div class="video-tile">
+    <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+            title="Project name" loading="lazy" allowfullscreen
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
+  </div>
+  <figcaption>Caption</figcaption>
+</figure>
+```
+
+Tiles are `16 / 9`. The `youtube-nocookie.com` host avoids setting tracking
+cookies until a visitor actually plays the video.
 
 ## Local preview
 

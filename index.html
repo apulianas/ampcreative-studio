@@ -148,27 +148,35 @@
     </ul>
 
     <div class="gallery" id="gallery">
-      <figure class="shot">
-        <img src="assets/photos/concert-guitar.jpg" alt="Guitarist leaning back mid-solo under green and magenta stage lights" loading="lazy" width="1200" height="1800">
-      </figure>
-      <figure class="shot">
-        <img src="assets/photos/concert-keys.jpg" alt="Overhead view of a keyboardist playing stacked synths lit by colored stage wash" loading="lazy" width="1800" height="1200">
-      </figure>
-      <figure class="shot">
-        <img src="assets/photos/memorial-flags.jpg" alt="Field of small white flags on the National Mall with the Washington Monument behind" loading="lazy" width="1800" height="1200">
-      </figure>
-      <figure class="shot">
-        <img src="assets/photos/orioles-clinch.jpg" alt="Orioles players celebrating on the infield as a division championship flag waves in the crowd" loading="lazy" width="1800" height="1200">
-      </figure>
-      <figure class="shot">
-        <img src="assets/photos/camden-yards.jpg" alt="Camden Yards at dusk with the Baltimore skyline beyond the outfield" loading="lazy" width="1800" height="1200">
-      </figure>
-      <figure class="shot">
-        <img src="assets/photos/engagement-dock.jpg" alt="Engaged couple in matching mint linen sets holding hands and leaning apart on the Annapolis City Dock boardwalk" loading="lazy" width="1800" height="1200">
-      </figure>
-      <figure class="shot">
-        <img src="assets/photos/engagement-convertible.jpg" alt="Engaged couple in heart-shaped sunglasses laughing together in a convertible, framed through the windshield" loading="lazy" width="1800" height="1200">
-      </figure>
+      <div class="shot-row">
+        <figure class="shot" style="--ar: .667">
+          <img src="assets/photos/concert-guitar.jpg" alt="Guitarist leaning back mid-solo under green and magenta stage lights" loading="lazy" width="1200" height="1800">
+        </figure>
+        <figure class="shot" style="--ar: 1.5">
+          <img src="assets/photos/concert-keys.jpg" alt="Overhead view of a keyboardist playing stacked synths lit by colored stage wash" loading="lazy" width="1800" height="1200">
+        </figure>
+      </div>
+
+      <div class="shot-row">
+        <figure class="shot" style="--ar: 1.5">
+          <img src="assets/photos/memorial-flags.jpg" alt="Field of small white flags on the National Mall with the Washington Monument behind" loading="lazy" width="1800" height="1200">
+        </figure>
+        <figure class="shot" style="--ar: 1.5">
+          <img src="assets/photos/orioles-clinch.jpg" alt="Orioles players celebrating on the infield as a division championship flag waves in the crowd" loading="lazy" width="1800" height="1200">
+        </figure>
+        <figure class="shot" style="--ar: 1.5">
+          <img src="assets/photos/camden-yards.jpg" alt="Camden Yards at dusk with the Baltimore skyline beyond the outfield" loading="lazy" width="1800" height="1200">
+        </figure>
+      </div>
+
+      <div class="shot-row">
+        <figure class="shot" style="--ar: 1.5">
+          <img src="assets/photos/engagement-dock.jpg" alt="Engaged couple in matching mint linen sets holding hands and leaning apart on the Annapolis City Dock boardwalk" loading="lazy" width="1800" height="1200">
+        </figure>
+        <figure class="shot" style="--ar: 1.5">
+          <img src="assets/photos/engagement-convertible.jpg" alt="Engaged couple in heart-shaped sunglasses laughing together in a convertible, framed through the windshield" loading="lazy" width="1800" height="1200">
+        </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -191,8 +199,24 @@
     </ul>
 
     <div class="reel" id="reel">
-      <div class="video-tile placeholder"><span>Video 01</span></div>
-      <div class="video-tile placeholder"><span>Video 02</span></div>
+      <figure class="video-item">
+        <div class="video-tile">
+          <iframe src="https://www.youtube-nocookie.com/embed/qNFgKmIkBwU"
+                  title="Michael and Julianna's June Wedding Highlights"
+                  loading="lazy" allowfullscreen
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
+        </div>
+        <figcaption>Michael &amp; Julianna: highlight film</figcaption>
+      </figure>
+      <figure class="video-item">
+        <div class="video-tile">
+          <iframe src="https://www.youtube-nocookie.com/embed/RqU3fu-N7Xs"
+                  title="Michael and Julianna's June Wedding Ceremony"
+                  loading="lazy" allowfullscreen
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
+        </div>
+        <figcaption>Michael &amp; Julianna: full ceremony</figcaption>
+      </figure>
     </div>
   </div>
 </section>
