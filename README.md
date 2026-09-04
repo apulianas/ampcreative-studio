@@ -26,17 +26,19 @@ transparent black PNG flipped to white in dark mode via
 
 ## Adding photos
 
-Drop files into `assets/photos/`, then replace a placeholder tile in the
-`#gallery` block of `index.html`:
+Web copies live in `assets/photos/`, resized to 1800px on the long edge and
+saved at quality 80 with all EXIF (including GPS) stripped. Add a tile to the
+`#gallery` block in `index.html`:
 
 ```html
 <figure class="shot">
-  <img src="assets/photos/my-photo.jpg" alt="Short description" loading="lazy">
+  <img src="assets/photos/my-photo.jpg" alt="Short description" loading="lazy"
+       width="1800" height="1200">
 </figure>
 ```
 
-Remove the `placeholder` class. Tiles are `4 / 3` and cover-cropped, so any
-source aspect ratio works.
+Add `shot-wide` to span two columns or `shot-tall` to span two rows for a
+featured frame. Tiles are cover-cropped, so any source aspect ratio works.
 
 ## Adding video
 
