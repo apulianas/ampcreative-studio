@@ -1,7 +1,66 @@
 # ampcreative.studio
 
-Static one-page site for AMP Creative Studio, hosted on GitHub Pages.
+Single-page static site for **AMP Creative Studios** — podcast editing,
+photography, and videography. Hosted on GitHub Pages at
+[ampcreative.studio](https://ampcreative.studio).
 
-- `index.html` — page content
-- `style.css` — styles
-- `CNAME` — custom domain for GitHub Pages
+## Files
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | All page content |
+| `style.css` | Styles and light/dark theme tokens |
+| `main.js` | Theme toggle + footer year |
+| `CNAME` | Custom domain for GitHub Pages |
+| `assets/logo-black.png` | Logo, black ink on transparency (used site-wide) |
+| `assets/logo-white.png` | White variant, for dark backgrounds elsewhere |
+| `assets/icon-512.png` | Favicon |
+| `assets/apple-touch-icon.png` | iOS home-screen icon |
+
+## Theming
+
+Light is the default. Dark applies automatically from the OS setting, and the
+header toggle sets an explicit `data-theme` override that persists in
+`localStorage`. The logo is a transparent black PNG flipped to white in dark
+mode via `filter: invert(var(--logo-flip))`, so only one image is needed.
+
+## Adding photos
+
+Drop files into `assets/photos/`, then replace a placeholder tile in the
+`#gallery` block of `index.html`:
+
+```html
+<figure class="shot">
+  <img src="assets/photos/my-photo.jpg" alt="Short description" loading="lazy">
+</figure>
+```
+
+Remove the `placeholder` class. Tiles are `4 / 3` and cover-cropped, so any
+source aspect ratio works.
+
+## Adding video
+
+Replace a placeholder tile in the `#reel` block with an embed:
+
+```html
+<div class="video-tile">
+  <iframe src="https://player.vimeo.com/video/VIDEO_ID"
+          title="Project name" loading="lazy"
+          allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+</div>
+```
+
+YouTube works the same way with `https://www.youtube.com/embed/VIDEO_ID`.
+Tiles are `16 / 9`.
+
+## Local preview
+
+```bash
+python3 -m http.server 8787
+```
+
+Then open <http://localhost:8787>.
+
+## Deploying
+
+Pushing to `main` publishes automatically via GitHub Pages.
