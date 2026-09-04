@@ -37,8 +37,9 @@ saved at quality 80 with all EXIF (including GPS) stripped. Add a tile to the
 </figure>
 ```
 
-Add `shot-wide` to span two columns or `shot-tall` to span two rows for a
-featured frame. Tiles are cover-cropped, so any source aspect ratio works.
+The gallery is a CSS-column masonry layout, so images are never cropped. Set
+`width` and `height` to the file's real pixel dimensions to prevent layout
+shift while it loads.
 
 ## Adding video
 
