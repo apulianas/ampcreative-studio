@@ -264,13 +264,21 @@ h3 { font-size: 1.05rem; font-weight: 620; margin-bottom: .9rem; }
 
 .credits a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-  align-items: baseline;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
   gap: 1rem;
-  padding: 1.05rem .25rem;
+  padding: 1rem .25rem;
   transition: padding-left .2s ease, color .2s ease;
 }
 .credits a:hover { padding-left: .8rem; }
+
+.credit-art {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
 
 .credit-name { font-weight: 600; font-size: 1.02rem; }
 
@@ -285,10 +293,12 @@ h3 { font-size: 1.05rem; font-weight: 620; margin-bottom: .9rem; }
 
 @media (max-width: 640px) {
   .credits a {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     row-gap: .15rem;
+    align-items: center;
   }
-  .credit-role { grid-column: 1 / -1; }
+  .credit-role { grid-column: 2 / -1; }
+  .credit-art { grid-row: span 2; width: 46px; height: 46px; }
 }
 
 /* ---------------- Tag row ---------------- */
