@@ -280,6 +280,8 @@ h3 { font-size: 1.05rem; font-weight: 620; margin-bottom: .9rem; }
   object-fit: cover;
 }
 
+.credit-art.app-icon { border: 0; border-radius: 0; object-fit: contain; }
+
 .credit-name { font-weight: 600; font-size: 1.02rem; }
 
 .credit-role { color: var(--muted); font-size: .9rem; }
